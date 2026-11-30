@@ -74,10 +74,19 @@ Espere a confirmação explícita do usuário. Ajuste o que ele pedir e mostre o
 
 **Não instale dependências nem implemente infraestrutura** (auth, filas, cache, storage, observabilidade) nesta skill. As decisões ficam registradas; cada uma é implementada quando o primeiro módulo precisar, com TDD e a skill `add-dependency`.
 
-## 7. Próximos passos para o usuário
+## 7. Remover o setup
+
+Só depois da etapa 6 completa e com os checks passando. Se o setup for interrompido antes, não remova nada: o aviso continua até terminar.
+
+1. Apague a pasta `.claude/skills/init-project/` inteira (esta skill e o `dimensions.md`).
+2. Apague `.claude/hooks/init-reminder.mjs` e remova a entrada `SessionStart` que o chama em `.claude/settings.json` (se ficar vazia, remova a chave `SessionStart`).
+3. No `README.md`, troque a seção "Começando um projeto novo" por "## Decisões do projeto", com um resumo curto das decisões e um link para a tabela no `CLAUDE.md` da raiz.
+4. Rode `pnpm check` e faça um commit com tudo do setup (etapa 6 e esta), seguindo a skill `conventional-commit`: `chore: conclui setup inicial do projeto`, com as decisões principais no corpo. Não faça push sem o usuário pedir.
+
+## 8. Próximos passos para o usuário
 
 - Copiar `apps/api/.env.example` e `apps/web/.env.example` para `.env` e preencher; subir o banco (`docker compose -f apps/api/docker-compose.yml up -d`) e rodar `pnpm --filter @repo/api db:migrate`.
 - Instalar o `typescript-language-server` e aceitar a instalação dos plugins do Claude Code.
 - Revisar `pnpm approve` (skills que vêm nos pacotes).
-- Fazer o primeiro commit e configurar no GitHub a proteção da branch `main` (PR + CI obrigatório).
+- Fazer o push e configurar no GitHub a proteção da branch `main` (PR + CI obrigatório).
 - Para decisões que dependem de serviço pago ou conta externa (provedor de login, monitoramento, storage), escolher o provedor quando chegar a hora.

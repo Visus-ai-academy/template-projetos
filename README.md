@@ -4,12 +4,13 @@ Template de monorepo TypeScript com pnpm workspaces e Turborepo: uma API em Nest
 
 ## Começando um projeto novo
 
-Depois de criar o repositório a partir deste template, abra o Claude Code na raiz e rode **`/init-project`**. Ele:
+Crie o repositório pelo botão **"Use this template"** do GitHub (ou clone e troque o `origin`). Ao abrir o Claude Code na raiz, um aviso pede para rodar **`/init-project`**; no próprio repositório do template o aviso não aparece. Ele:
 
 1. entrevista você sobre o projeto e valida, uma a uma, as decisões: escala, arquitetura do backend (`modular`, `modular-ddd` ou `hexagonal`), multi-tenancy, autenticação e permissões, jobs, tempo real, cache, arquivos, observabilidade, deploy, LGPD e auditoria, SEO e PWA;
 2. em cada uma, recomenda a opção mais simples que atende, com o motivo e o que faria a decisão mudar;
 3. monta o glossário do domínio, quando a arquitetura pede;
-4. depois da sua confirmação, troca os nomes do template pelo do projeto e registra o contexto e as decisões nos `CLAUDE.md`.
+4. depois da sua confirmação, troca os nomes do template pelo do projeto e registra o contexto e as decisões nos `CLAUDE.md`;
+5. no fim, remove a si mesmo (a skill e o aviso) e faz o commit do setup.
 
 O setup não instala nada: cada decisão é implementada quando o primeiro módulo precisar. Monólito modular, SSR, REST + OpenAPI e pt-BR são fixos pela stack.
 
