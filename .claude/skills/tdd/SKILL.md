@@ -14,7 +14,7 @@ Todo código de produção nasce de um teste que falhou antes.
 3. **Refactor**: com os testes verdes, melhore nomes, remova duplicação e extraia abstrações. Rode os testes após cada mudança.
 4. Repita com o próximo comportamento. Não escreva vários testes de uma vez antes de implementar.
 
-Para bugs: primeiro um teste que reproduz o bug (vermelho), depois a correção.
+Para bugs: primeiro um teste que reproduz o bug com os dados do caso real (vermelho), depois a correção. Cite o caso num comentário no teste (data e o que aconteceu).
 
 ## Comandos
 
@@ -26,12 +26,13 @@ pnpm --filter @repo/api exec vitest src/users                             # modo
 
 ## Convenções
 
-- Arquivo `nome.test.ts(x)` ao lado de `nome.ts(x)`.
+- Arquivo `nome.test.ts(x)` ao lado de `nome.ts(x)`. Antes de criar um arquivo de teste novo, procure um existente do mesmo assunto e acrescente nele.
 - Importe `describe`, `it`, `expect`, `vi` de `vitest`.
 - Nome do teste descreve o comportamento: `it('rejeita e-mail já cadastrado')`, não `it('testa create')`.
 - Teste comportamento observável (retorno, efeito, erro lançado), não detalhes internos.
 - Estrutura Arrange / Act / Assert, um comportamento por teste.
-- Dependências externas (banco, HTTP, relógio) são substituídas por fakes ou mocks via interface. Lógica pura é testada sem mocks.
+- Prefira extrair a regra para uma função pura, que recebe os dados e devolve o resultado, e teste-a com objetos montados no próprio teste. Banco, HTTP e relógio entram como parâmetro (ex.: `agora: Date`), não como chamada escondida dentro da regra.
+- Onde a dependência externa não sai da regra, substitua-a por fake ou mock via interface. Lógica pura é testada sem mocks.
 
 ## Ao terminar
 

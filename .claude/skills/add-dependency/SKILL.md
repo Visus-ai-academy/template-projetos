@@ -81,6 +81,7 @@ pnpm add --save-exact -D <pacote> --filter @repo/<app>    # só build, teste ou 
 - `ERR_PNPM_TRUST_DOWNGRADE` é sinal de alerta (possível conta comprometida): pare e avise o usuário.
 - Pacotes com scripts de instalação ficam bloqueados (`strictDepBuilds`). Negar (`'<pacote>': false` em `allowBuilds`) você pode fazer sozinho quando o pacote funciona sem o script (telemetria, binário opcional). Liberar (`true`) só perguntando.
 - `pnpm approve` (skills de agente trazidas por pacotes) é decisão do usuário. Só informe.
+- Lib que só roda no servidor (banco, segredos, SDKs com chave): no `api` é o normal. No `web`, o código é isomórfico (roda no servidor e no navegador), então importe-a só dentro de `createServerFn` ou `createServerOnlyFn` (`@tanstack/react-start`), nunca direto em componente, rota ou loader.
 
 ## 5. Validar e registrar
 
