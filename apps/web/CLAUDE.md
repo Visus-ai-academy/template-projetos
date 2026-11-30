@@ -34,4 +34,4 @@ Front em TanStack Start (React 19, SSR) sobre Vite.
 - **Dados**: nos loaders, use `context.queryClient.ensureQueryData(...)`; nos componentes, os hooks gerados pelo Kubb. Ver skill `consume-api`.
 - `src/gen/` é gerado (`pnpm generate` na raiz). Não edite à mão.
 
-Skills deste app: `react-component` (componentes e rotas) e `consume-api` (integração com a API via Kubb). Para trabalho visual, use também o plugin `frontend-design`.
+Skills deste app: `react-component` (componentes e rotas), `consume-api` (integração com a API via Kubb) e `ui-design` (processo, regras visuais e auditoria de telas; sistema visual do projeto em `.claude/skills/ui-design/sistema.md`). Para trabalho visual, use também o plugin `frontend-design`.
