@@ -9,7 +9,7 @@ async function bootstrap() {
   const app = await NestFactory.create(AppModule);
   const config = app.get(ConfigService);
 
-  // Origens liberadas para o front (ex.: http://localhost:5173), separadas por vírgula.
+  // Vazio por padrão: o front chama a API pelo BFF. Origens separadas por vírgula, se necessário.
   const corsOrigin = config.get<string>('CORS_ORIGIN');
   app.enableCors({ origin: corsOrigin ? corsOrigin.split(',') : false, credentials: true });
 

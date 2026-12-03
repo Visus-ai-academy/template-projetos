@@ -29,7 +29,7 @@ Escolhas já feitas no template:
 | Validação            | web   | Zod 4                                          |
 | Formulários          | web   | TanStack Form                                  |
 | Tabelas              | web   | TanStack Table                                 |
-| Dados do servidor    | web   | TanStack Query + cliente Kubb                  |
+| Dados do servidor    | web   | TanStack Query + BFF (server functions + Kubb) |
 | Componentes headless | web   | Base UI                                        |
 | Estilo e tema        | web   | Tailwind CSS v4 + tokens shadcn + `cn`         |
 | Animações            | web   | `tw-animate-css`                               |

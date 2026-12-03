@@ -1,11 +1,12 @@
 # apps/web
 
-Front em TanStack Start (React 19, SSR) sobre Vite.
+Front em TanStack Start (React 19, SSR) sobre Vite. O servidor do Start é o **BFF**: o navegador fala só com ele, e ele chama a API.
 
 - Rotas por arquivo em `src/routes/` com `createFileRoute`; layout raiz em `src/routes/__root.tsx`.
 - `src/routeTree.gen.ts` é gerado pelo plugin ao rodar `dev`/`build`. Não edite, mas versione (o `typecheck` depende dele).
 - Arquivos de rota exportam `Route`; por isso a regra `useComponentExportOnlyModules` do Biome (equivalente ao react-refresh) está desligada em `src/routes/**` e nos testes.
 - Código roda no servidor e no cliente: não acesse `window`/`document` fora de efeitos ou código só do cliente.
+- `API_URL` é a URL da API, lida só no servidor (server functions). Em produção, defina-a no ambiente de quem roda o servidor do Start.
 - Variáveis de ambiente expostas ao cliente usam prefixo `VITE_` e ficam em `apps/web/.env.example`. Nunca coloque segredos nelas.
 
 ## Stack
@@ -20,7 +21,8 @@ Front em TanStack Start (React 19, SSR) sobre Vite.
 | Validação         | Zod 4 (`zod`)                                  | Validadores do `useAppForm`; schemas em `src/gen/zod` |
 | Tabelas           | TanStack Table v9 (`@tanstack/react-table`)    | `src/components/data-table/` (`DataTable`)           |
 | Dados do servidor | TanStack Query + `@tanstack/react-router-ssr-query` | `src/router.tsx` (`queryClient` no contexto)    |
-| Cliente da API    | Kubb                                           | `kubb.config.ts`, saída em `src/gen/`                |
+| BFF               | `createServerFn` (TanStack Start)              | `src/server/`, `src/start.ts`                        |
+| Cliente da API    | Kubb, só no servidor                           | `kubb.config.ts`, saída em `src/gen/`                |
 | Testes            | Vitest + Testing Library + jsdom               | `vite.config.ts`, `src/test/setup.ts`                |
 
 ### Como usar
@@ -31,7 +33,7 @@ Front em TanStack Start (React 19, SSR) sobre Vite.
 - **Componentes interativos** (dialog, select, menu, tabs, popover) partem do Base UI, não de HTML feito à mão. O Base UI não tem estilo próprio; estilize com Tailwind usando os atributos de estado dele (`data-[invalid]:`, `data-[open]:`, `data-[disabled]:`).
 - **Formulários**: `useAppForm` de `src/components/form/form.ts`, com schema Zod em `validators`. Campos via `<form.AppField name="x">{(field) => <field.TextField label="..." />}</form.AppField>`, botão via `<form.AppForm><form.SubmitButton>`. Campo novo: crie o componente com `useFieldContext` em `src/components/form/` e registre em `fieldComponents`.
 - **Tabelas**: `createDataTableColumnHelper<T>()` + `<DataTable columns={...} data={...} />`. Defina `columns` fora do componente (ou com `useMemo`). Sorting, paginação etc.: registre a feature em `dataTableFeatures` (`columns.ts`).
-- **Dados**: nos loaders, use `context.queryClient.ensureQueryData(...)`; nos componentes, os hooks gerados pelo Kubb. Ver skill `consume-api`.
+- **Dados**: navegador → server function (`src/server/*.functions.ts`) → API, com `client: createApiClient()`. Nos loaders, `context.queryClient.ensureQueryData(...)`; nos componentes, TanStack Query com as mesmas `queryOptions`. Ver skill `consume-api`.
 - `src/gen/` é gerado (`pnpm generate` na raiz). Não edite à mão.
 
-Skills deste app: `react-component` (componentes e rotas), `consume-api` (integração com a API via Kubb) e `ui-design` (processo, regras visuais e auditoria de telas; sistema visual do projeto em `.claude/skills/ui-design/sistema.md`). Para trabalho visual, use também o plugin `frontend-design`.
+Skills deste app: `react-component` (componentes e rotas), `consume-api` (integração com a API pelo BFF) e `ui-design` (processo, regras visuais e auditoria de telas; sistema visual do projeto em `.claude/skills/ui-design/sistema.md`). Para trabalho visual, use também o plugin `frontend-design`.

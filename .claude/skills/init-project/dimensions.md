@@ -10,6 +10,7 @@ Bibliotecas e serviços citados abaixo são exemplos de categoria. A escolha con
 | --- | --- | --- |
 | Sistema | Monólito modular (um `apps/api`) | Empresa pequena; sem microsserviços por enquanto |
 | Front | TanStack Start com SSR | Stack do template |
+| BFF | Servidor do TanStack Start (o navegador não chama a API) | API fora do alcance do navegador; sessão em cookie `httpOnly` |
 | Estilo de API | REST + OpenAPI | Alimenta o cliente gerado pelo Kubb |
 | Idioma | pt-BR, datas em UTC no banco | Sem i18n no template |
 

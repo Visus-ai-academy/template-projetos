@@ -17,20 +17,21 @@ Para decisões visuais (layout, tipografia, cores, estética), use também o plu
 
 ```tsx
 // src/routes/users/$id.tsx
+import { useSuspenseQuery } from '@tanstack/react-query';
 import { createFileRoute } from '@tanstack/react-router';
 
-import { getUserQueryOptions, useGetUser } from '../../gen/hooks/useGetUser';
+import { userQueryOptions } from '../../server/users.queries';
 
 export const Route = createFileRoute('/users/$id')({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(getUserQueryOptions({ path: { id: params.id } })),
+    context.queryClient.ensureQueryData(userQueryOptions(params.id)),
   component: UserPage,
 });
 
 function UserPage() {
   const { id } = Route.useParams();
-  const { data: user } = useGetUser({ path: { id } });
-  return <h1>{user?.name}</h1>;
+  const { data: user } = useSuspenseQuery(userQueryOptions(id));
+  return <h1>{user.name}</h1>;
 }
 ```
 
@@ -45,7 +46,7 @@ function UserPage() {
 - Componentes de função, props tipadas com `type`, sem `React.FC`.
 - Estilo com Tailwind usando só os tokens do tema (ver "Cores e tema" em `apps/web/CLAUDE.md`). Componentes reutilizáveis aceitam `className` e combinam com `cn()`. Confira o resultado nos dois temas (claro e `.dark`).
 - SSR: nada de `window`, `document` ou `localStorage` durante a renderização. Use `useEffect` ou código só do cliente.
-- Dados da rota vêm do `loader` (roda no servidor no primeiro acesso), não de `useEffect` + fetch.
+- Dados da rota vêm do `loader`, que chama server functions (skill `consume-api`), não de `useEffect` + fetch.
 - Acessibilidade: elementos semânticos, `label` em inputs, `alt` em imagens, foco visível, navegação por teclado.
 - Metadados de página no `head` da rota, como em `__root.tsx`.
 - Valide no navegador com o plugin `playwright` quando a mudança for visual ou de interação.

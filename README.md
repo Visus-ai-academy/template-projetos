@@ -12,7 +12,7 @@ Crie o repositório pelo botão **"Use this template"** do GitHub (ou clone e tr
 4. depois da sua confirmação, troca os nomes do template pelo do projeto e registra o contexto e as decisões nos `CLAUDE.md`;
 5. no fim, remove a si mesmo (a skill e o aviso) e faz o commit do setup.
 
-O setup não instala nada: cada decisão é implementada quando o primeiro módulo precisar. Monólito modular, SSR, REST + OpenAPI e pt-BR são fixos pela stack.
+O setup não instala nada: cada decisão é implementada quando o primeiro módulo precisar. Monólito modular, SSR, BFF no TanStack Start, REST + OpenAPI e pt-BR são fixos pela stack.
 
 ## Estrutura
 
@@ -78,7 +78,7 @@ pnpm --filter @repo/api db:migrate   # aplica as migrations do Drizzle
 pnpm dev
 ```
 
-A API sobe na porta definida em `PORT` (padrão `3000`) e o front na porta padrão do Vite (`5173`).
+A API sobe na porta definida em `PORT` (padrão `3000`) e o front na porta padrão do Vite (`5173`). O navegador fala só com o servidor do TanStack Start, que funciona como BFF e chama a API no endereço de `API_URL`.
 
 No `apps/web`, as rotas ficam em `src/routes/` (roteamento por arquivos). O `src/routeTree.gen.ts` é gerado automaticamente pelo plugin do TanStack Start ao rodar `dev` ou `build` e deve ser versionado, pois o `typecheck` depende dele.
 

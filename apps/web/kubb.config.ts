@@ -1,5 +1,4 @@
 import { pluginFetch } from '@kubb/plugin-fetch';
-import { pluginReactQuery } from '@kubb/plugin-react-query';
 import { pluginTs } from '@kubb/plugin-ts';
 import { pluginZod } from '@kubb/plugin-zod';
 import { defineConfig } from 'kubb/config';
@@ -11,13 +10,7 @@ export default defineConfig({
   plugins: [
     pluginTs({ output: { path: './types' } }),
     pluginZod({ output: { path: './zod' }, inferred: true }),
-    pluginFetch({
-      output: { path: './clients' },
-      // Interpolação mantida no código gerado: a URL é lida do env do Vite em runtime.
-      // biome-ignore lint/suspicious/noTemplateCurlyInString: o Kubb emite este valor como template literal.
-      baseURL: '${import.meta.env.VITE_API_URL}',
-      validator: 'zod',
-    }),
-    pluginReactQuery({ output: { path: './hooks' }, hooks: true }),
+    // Só para o servidor do Start (BFF). A URL vem de `createApiClient`, nunca daqui.
+    pluginFetch({ output: { path: './clients' }, validator: 'zod' }),
   ],
 });

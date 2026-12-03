@@ -291,9 +291,6 @@ importers:
       '@kubb/plugin-fetch':
         specifier: 5.12.0
         version: 5.12.0(@kubb/parser-ts@5.15.4)(typescript@6.0.3)(zod@4.6.7)
-      '@kubb/plugin-react-query':
-        specifier: 5.9.0
-        version: 5.9.0(@kubb/parser-ts@5.15.4)(@tanstack/react-query@5.106.1(@types/react@19.3.0)(react@19.3.1))(typescript@6.0.3)
       '@kubb/plugin-ts':
         specifier: 5.4.0
         version: 5.4.0(@kubb/parser-ts@5.15.4)(typescript@6.0.3)
@@ -318,6 +315,9 @@ importers:
       '@testing-library/user-event':
         specifier: 14.6.8
         version: 14.6.8(@testing-library/dom@10.4.2)
+      '@types/node':
+        specifier: 26.6.6
+        version: 26.6.6
       '@types/react':
         specifier: 19.3.0
         version: 19.3.0
@@ -1364,15 +1364,6 @@ packages:
   '@kubb/plugin-fetch@5.12.0':
     resolution: {integrity: sha512-gnhrFf4bJ7fF08Agl7UeoDDb9Xv7OjtldeuO1C0obonUApzwsG6STDEOL+ZzVqMJYxq8eTCBIAu/DybcPPCq2Q==}
     engines: {node: '>=22.22'}
-
-  '@kubb/plugin-react-query@5.9.0':
-    resolution: {integrity: sha512-JgrChJ52hQGFldWhfk4rOmbEs5t3AytkzzcD1sTh/el0/0TIefclOLcOBMQUv3uwfLHJhnxuj8GyDTNTCLtOvg==}
-    engines: {node: '>=22.22'}
-    peerDependencies:
-      '@tanstack/react-query': ^5.82.0
-    peerDependenciesMeta:
-      '@tanstack/react-query':
-        optional: true
 
   '@kubb/plugin-ts@5.4.0':
     resolution: {integrity: sha512-1bXdrvsJ1NbcZRI0v9mtM2WX+JinMRjsVGbRMiAkq8zrahfDwzOVcZn3MjnBNUkjN0FxHJLlwo7pN0Wpq1K9Zw==}
@@ -4858,18 +4849,6 @@ snapshots:
       - '@typescript/typescript6'
       - typescript
       - zod
-
-  '@kubb/plugin-react-query@5.9.0(@kubb/parser-ts@5.15.4)(@tanstack/react-query@5.106.1(@types/react@19.3.0)(react@19.3.1))(typescript@6.0.3)':
-    dependencies:
-      '@kubb/kit': 5.15.4
-      '@kubb/plugin-ts': 5.4.0(@kubb/parser-ts@5.15.4)(typescript@6.0.3)
-      '@kubb/renderer-jsx': 5.15.4
-    optionalDependencies:
-      '@tanstack/react-query': 5.106.1(@types/react@19.3.0)(react@19.3.1)
-    transitivePeerDependencies:
-      - '@kubb/parser-ts'
-      - '@typescript/typescript6'
-      - typescript
 
   '@kubb/plugin-ts@5.4.0(@kubb/parser-ts@5.15.4)(typescript@6.0.3)':
     dependencies:

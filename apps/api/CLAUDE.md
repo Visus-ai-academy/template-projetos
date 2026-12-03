@@ -6,7 +6,7 @@ API em NestJS 12 (`@nestjs/platform-express`), CommonJS com `module: NodeNext`.
 - Testes com Vitest + `unplugin-swc` (o SWC emite os metadados de decorators que a DI precisa). Use `@nestjs/testing` para montar módulos.
 - Arquivos de teste são `*.test.ts`, não `*.spec.ts` (o `tsconfig.build.json` exclui só `*.test.ts`).
 - Configuração lida via `ConfigService`, não `process.env` direto (exceto no bootstrap). Novas variáveis vão em `apps/api/.env.example`.
-- CORS liberado só para as origens de `CORS_ORIGIN` (separadas por vírgula).
+- O front chama a API pelo BFF (servidor do TanStack Start), nunca do navegador. CORS fica fechado por padrão; `CORS_ORIGIN` (origens separadas por vírgula) só se outro site precisar chamar a API direto.
 
 ## Banco de dados (Drizzle + PostgreSQL)
 
